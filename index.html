@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Form Coach</title>
+<meta name="description" content="Live gym form coach: counts reps, scores each one and calls out form cues while you lift.">
+<meta name="theme-color" content="#101215">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Form Coach">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button id="back" class="icon" type="button" aria-label="Back" hidden>&#8249;</button>
+  <h1 id="title">Form Coach</h1>
+  <button id="toHistory" class="link" type="button">History</button>
+</header>
+
+<main>
+  <section id="home">
+    <p class="lede">Pick a lift, prop your phone up, and it counts, scores and calls out your form as you go.</p>
+    <div id="grid" class="grid"></div>
+    <p class="fine">Your video stays on this phone. Nothing is uploaded or saved.</p>
+  </section>
+
+  <section id="session" hidden>
+    <div id="stage" class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="hud">
+        <div class="hud-top">
+          <div class="count" id="countBox" hidden><span id="reps">0</span><small>reps</small></div>
+          <div id="lastScore" class="badge" hidden></div>
+        </div>
+        <div id="countdown" class="countdown" hidden></div>
+        <div id="cue" class="cue" hidden></div>
+      </div>
+      <button id="status" class="status" type="button">Starting camera…</button>
+    </div>
+
+    <div id="setupPanel" class="panel">
+      <p id="hint" class="hint"></p>
+      <p class="ready"><span id="readyDot" class="dot"></span><span id="readyText">Not in frame yet</span></p>
+      <button id="start" class="primary" type="button" disabled>Start set</button>
+      <div class="row">
+        <button id="flip" class="ghost" type="button">Switch camera</button>
+        <label class="ghost file" for="file">Use a video</label>
+        <input id="file" type="file" accept="video/*" class="visually-hidden">
+      </div>
+      <p class="fine">Tap Start, then step into position. It counts down once it can see you.</p>
+    </div>
+
+    <div id="livePanel" class="panel live" hidden>
+      <button id="mute" class="ghost" type="button">Mute</button>
+      <button id="stop" class="danger" type="button">Stop</button>
+      <p id="tip" class="fine wide" hidden>If your screen turns off mid-set, set Auto-Lock to Never while you train.</p>
+    </div>
+  </section>
+
+  <section id="summary" hidden>
+    <div class="score-head">
+      <div id="sumScore" class="big"></div>
+      <div>
+        <div id="sumTitle" class="sum-title"></div>
+        <div id="sumMeta" class="fine"></div>
+      </div>
+    </div>
+    <ol id="repList" class="reps"></ol>
+    <h2>Coach's notes</h2>
+    <ul id="notes" class="notes"></ul>
+    <div class="rest">
+      <h2>Rest timer</h2>
+      <div class="row">
+        <button class="ghost" type="button" data-rest="60">1:00</button>
+        <button class="ghost" type="button" data-rest="90">1:30</button>
+        <button class="ghost" type="button" data-rest="120">2:00</button>
+      </div>
+      <div id="restClock" class="rest-clock" hidden></div>
+    </div>
+    <div class="row end">
+      <button id="again" class="primary" type="button">Another set</button>
+      <button id="done" class="ghost" type="button">Done</button>
+    </div>
+  </section>
+
+  <section id="history" hidden>
+    <ol id="histList" class="hist"></ol>
+    <p id="histEmpty" class="fine" hidden>No sets yet. Finished sets show up here.</p>
+  </section>
+</main>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
